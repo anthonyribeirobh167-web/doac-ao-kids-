@@ -743,10 +743,16 @@ go.onclick = () => {
   go.disabled = true;
   const eventId = "checkout_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
   trackTikTok("InitiateCheckout", {
+    contents: [{
+      content_id: "doacao_" + Number(escolha.valor),
+      content_type: "product",
+      content_name: "Doação de R$ " + Number(escolha.valor).toFixed(2).replace(".", ","),
+      quantity: 1,
+      price: Number(escolha.valor)
+    }],
     value: Number(escolha.valor),
     currency: "BRL",
-    description: "Contribuição solidária",
-    content_name: "Doação de R$ " + Number(escolha.valor).toFixed(2).replace(".", ",")
+    description: "Contribuição solidária"
   }, eventId);
 
   /* Pequena janela para a fila assíncrona do Pixel antes de sair para o domínio externo. */
