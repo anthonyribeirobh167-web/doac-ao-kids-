@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a8202c">
+<title>Campanha solidária · Duas crianças precisam de você</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ 1. BASE E IDENTIDADE VISUAL ============ */
+:root{--red:#b5222f;--red2:#8f1722;--coral:#ff6f61;--cream:#fff5e8;--cream2:#ffe9d2;--gold:#d9a441;--ink:#3b1519;--soft:#7a4a4d;
+--serif:'Fraunces',Georgia,serif;--sans:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--cream);overflow-x:hidden;max-width:100vw}
+body.lock{overflow:hidden}
+img,svg,video{display:block;max-width:100%}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:800}
+h2{font-size:1.9rem;margin-bottom:.6rem}
+p+p{margin-top:.8rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{padding:3.2rem 1.25rem}
+.lead{color:var(--soft);font-size:1.05rem}
+
+/* ============ 2. TELA DE ABERTURA (VÍDEO) ============ */
+#intro{position:fixed;inset:0;z-index:50;background:#2a0b0f;display:flex;flex-direction:column;transition:opacity .7s,transform .7s}
+#intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#stage{position:relative;flex:1;overflow:hidden;background:radial-gradient(circle at 50% 35%,#7d1a25,#2a0b0f 75%)}
+#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,11,15,.65),transparent 30%,transparent 55%,rgba(42,11,15,.85))}
+.ov{position:absolute;z-index:2;left:0;right:0;padding:1.2rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.ov.top{top:env(safe-area-inset-top,0);font-family:var(--serif);font-size:1.35rem;font-weight:600}
+.ov.mid{top:50%;transform:translateY(-50%);text-align:center;font-size:1rem;opacity:.85}
+#load{position:absolute;z-index:3;inset:0;display:grid;place-items:center;background:#2a0b0f;transition:opacity .5s}
+#load.gone{opacity:0;pointer-events:none}
+#load svg{width:74px;color:var(--coral);animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.22)}60%{transform:scale(.95)}}
+#sound{position:absolute;z-index:4;right:1rem;bottom:1rem;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:1.4rem;display:none}
+#introBar{padding:1rem 1.25rem calc(1rem + env(safe-area-inset-bottom,0));background:#2a0b0f}
+
+/* ============ 3. BOTÕES (brilho, pulsação, toque) ============ */
+.btn{position:relative;overflow:hidden;display:block;width:100%;min-height:62px;padding:1rem 1.2rem;border-radius:18px;font-weight:800;font-size:1.08rem;letter-spacing:.01em;text-align:center;color:#fff;background:linear-gradient(180deg,#d63a3f,var(--red));box-shadow:0 8px 22px rgba(181,34,47,.4),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%,55%{left:-70%}100%{left:130%}}
+.btn small{display:block;font-weight:600;font-size:.88rem;opacity:.92;margin-top:.15rem}
+.pulse{animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 22px rgba(181,34,47,.4),0 0 0 0 rgba(255,111,97,.55)}50%{box-shadow:0 8px 22px rgba(181,34,47,.4),0 0 0 14px rgba(255,111,97,0)}}
+.btn:disabled{background:#c9b6b0;box-shadow:none;animation:none}.btn:disabled::after{display:none}
+
+/* ============ 4. PÁGINA PRINCIPAL ============ */
+#main{display:none}
+#main.show{display:block}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+#hearts span{position:absolute;bottom:-40px;color:var(--coral);opacity:0;animation:rise linear infinite;will-change:transform}
+@keyframes rise{0%{transform:translateY(0) translateX(0);opacity:0}15%{opacity:.35}100%{transform:translateY(-110vh) translateX(26px);opacity:0}}
+section{position:relative;z-index:2}
+
+/* Hero */
+.hero{background:linear-gradient(170deg,var(--red2),var(--red) 55%,#d4474a);color:#fff;text-align:center;padding:3rem 1.25rem 4.5rem;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:46px;background:var(--cream);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero h1{font-size:2.3rem;margin:.9rem 0 .8rem}
+.hero .lead{color:#ffe3d6}
+.emblem{width:84px;margin:0 auto;color:var(--gold);filter:drop-shadow(0 4px 12px rgba(0,0,0,.25));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-2deg)}}
+.ph{aspect-ratio:3/4;border-radius:16px;background:repeating-linear-gradient(45deg,var(--cream2),var(--cream2) 10px,#ffdcc0 10px,#ffdcc0 20px);display:grid;place-items:center;color:var(--soft);font-weight:700;font-size:.9rem;text-align:center;padding:.5rem;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.todo{border:2px dashed var(--gold);border-radius:12px;padding:.1rem .5rem;color:var(--soft);font-weight:700}
+
+/* História */
+.story{background:var(--cream)}
+.hist{margin-top:1rem}
+.hist p{font-size:1.08rem;line-height:1.75;color:var(--ink)}
+.hist p+p{margin-top:1rem}
+
+/* Meta */
+.goal{background:linear-gradient(180deg,var(--cream2),var(--cream));text-align:center}
+.bar{height:38px;border-radius:99px;background:#f2d5c0;box-shadow:inset 0 3px 8px rgba(0,0,0,.15);overflow:hidden;margin:1.4rem 0 .6rem;position:relative}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--coral),var(--red),var(--gold));transition:width 2.2s cubic-bezier(.2,.8,.2,1);position:relative;display:flex;align-items:center;justify-content:flex-end;padding-right:.8rem;color:#fff;font-weight:800}
+.fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:200% 100%;animation:slide 2.6s infinite linear}
+@keyframes slide{from{background-position:200% 0}to{background-position:-200% 0}}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+.stat{background:#fff;border-radius:18px;padding:.9rem .5rem;box-shadow:0 6px 18px rgba(120,40,40,.1)}
+.stat:first-child{grid-column:1/-1;background:var(--red);color:#fff}
+.stat span{display:block;font-size:.9rem;font-weight:700;opacity:.85}
+.stat strong{font-family:var(--serif);font-size:1.7rem}
+.cta{margin-top:1.6rem}
+
+/* Como doar */
+.how{background:var(--red2);color:#fff}
+.how .lead{color:#ffd9ca}
+.note{margin-top:1.2rem;font-size:.95rem;background:rgba(0,0,0,.2);border-radius:14px;padding:.9rem}
+
+/* ===== CARROSSEL DE PAGAMENTO (Como doar) ===== */
+.car{position:relative;margin-top:1.4rem}
+.vp{overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.4);touch-action:pan-y;height:300px;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.track{display:flex;align-items:flex-start;transition:transform .55s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.slide{flex:0 0 100%;min-width:0}
+.shot img{width:100%;height:auto;object-fit:contain;background:#f6f6f4;user-select:none;-webkit-user-drag:none}
+.slide.act .shot img{animation:pop .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+.aviso{background:#fff3c9;color:#6b4a00;font-size:.85rem;line-height:1.4;padding:.7rem .9rem;font-weight:700}
+.nav{position:absolute;top:50%;z-index:3;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:linear-gradient(180deg,#e04a4e,var(--red));color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.4),0 0 0 3px rgba(255,255,255,.92);transition:transform .2s,opacity .3s}
+.prev{left:-18px}.next{right:-18px}
+.nav:active{transform:scale(.86)}
+.nav:disabled{opacity:0;pointer-events:none;transform:scale(.5)}
+.next:not(:disabled) svg{animation:nudge 1.6s ease-in-out infinite}
+.prev:not(:disabled) svg{animation:nudge 1.6s ease-in-out infinite reverse}
+@keyframes nudge{50%{transform:translateX(4px)}}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:1.5rem 0 .6rem;--p:0}
+.steps::before,.steps::after{content:"";position:absolute;top:19px;left:16.66%;height:4px;border-radius:4px}
+.steps::before{right:16.66%;background:rgba(255,255,255,.22)}
+.steps::after{width:calc((100% - 33.32%)*var(--p));background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .5s}
+.st{position:relative;z-index:1;background:none;color:#ffd9ca;display:flex;flex-direction:column;align-items:center;gap:.35rem;min-height:68px;font-weight:700;font-size:.88rem}
+.st i{font-style:normal;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--red2);border:3px solid rgba(255,255,255,.3);font-weight:800;transition:all .3s}
+.st.done i{background:var(--coral);border-color:var(--coral);color:#fff}
+.st.on{color:#fff}
+.st.on i{background:var(--gold);border-color:#fff3d0;color:var(--ink);transform:scale(1.12);box-shadow:0 0 0 6px rgba(217,164,65,.28)}
+.cap{text-align:center;font-size:1rem;color:#ffe3d6;min-height:4.2em}.cap b{color:var(--gold)}
+
+/* Mensagens */
+.msgs{background:linear-gradient(180deg,var(--cream),#ffeede);overflow:hidden}
+.grid{margin-top:1.4rem}
+.msg{position:relative;overflow:hidden;background:#fff;border-radius:22px;padding:1.1rem 1.1rem 1.2rem;margin-bottom:1rem;box-shadow:0 8px 22px rgba(120,40,40,.11);border:1px solid rgba(217,164,65,.22)}
+.msg.rv{transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .25s,box-shadow .25s}
+.msg.rv:nth-child(odd){transform:translateX(-22px)}.msg.rv:nth-child(even){transform:translateX(22px)}
+.msg.rv.in{opacity:1;transform:none}
+.msg:nth-child(odd){margin-right:.7rem}.msg:nth-child(even){margin-left:.7rem}
+.msg:active{translate:0 -5px;box-shadow:0 16px 30px rgba(120,40,40,.2)}
+@media(hover:hover){.msg:hover{translate:0 -4px;box-shadow:0 16px 30px rgba(120,40,40,.18)}}
+.msg::after{content:"\2665";position:absolute;right:-6px;bottom:-26px;font-size:6rem;line-height:1;color:var(--coral);opacity:.09;pointer-events:none}
+.msg.hide{display:none}
+.msg.v1{background:#fff8ef}.msg.v2{background:#fff0ec}.msg.v3{background:#fffdf6;border-left:5px solid var(--gold)}
+.msg.hl{background:linear-gradient(150deg,var(--red),var(--red2));color:#fff;border-color:transparent}
+.msg.hl p{font-family:var(--serif);font-weight:600;font-size:1.18rem;line-height:1.45}
+.msg.hl .tag{color:#ffd9ca}.msg.hl .hd{color:var(--gold);opacity:1}.msg.hl::after{color:#fff;opacity:.1}
+.who{display:flex;gap:.75rem;align-items:center;margin-bottom:.7rem;padding-right:1.6rem}
+.av{width:52px;height:52px;border-radius:50%;flex:none;overflow:hidden;box-shadow:0 4px 10px rgba(120,40,40,.25)}
+.av svg,.av img{width:100%;height:100%;object-fit:cover}
+.who b{display:block;line-height:1.25;font-size:1.02rem}
+.tag{display:block;font-size:.74rem;font-weight:700;color:var(--soft);opacity:.85;margin-top:.1rem}
+.tag.ok{color:#1d6b35;opacity:1}
+.hd{position:absolute;top:1rem;right:1rem;width:20px;height:20px;color:var(--coral);opacity:.8;animation:tick 3.4s ease-in-out infinite}
+@keyframes tick{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.msg p{position:relative;z-index:1}
+.more{margin-top:.4rem;background:#fff;border:2px solid var(--red);color:var(--red);border-radius:16px;min-height:56px;width:100%;font-weight:800}
+
+/* Transparência */
+.trans{background:#fff}
+.rows{margin-top:1rem;border:2px solid var(--cream2);border-radius:20px;overflow:hidden}
+.rows div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1rem;border-bottom:1px solid var(--cream2)}
+.rows div:last-child{border:0}.rows b{color:var(--red);white-space:nowrap}
+
+/* Rodapé */
+footer{background:#2a0b0f;color:#f0d5cc;padding:2.4rem 1.25rem calc(2rem + env(safe-area-inset-bottom,0));font-size:.95rem;position:relative;z-index:2}
+footer h3{color:#fff;font-size:1.3rem;margin-bottom:.4rem}
+footer p{margin-top:.7rem}
+details{margin-top:.9rem;background:rgba(255,255,255,.08);border-radius:14px;padding:.8rem 1rem}
+summary{font-weight:800;cursor:pointer;min-height:32px}
+
+/* ============ 5. SELETOR DE VALORES (abre ao tocar em doar) ============ */
+#shade{position:fixed;inset:0;z-index:80;background:rgba(30,6,10,.6);opacity:0;pointer-events:none;transition:opacity .3s}
+#shade.open{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--cream);border-radius:28px 28px 0 0;padding:.7rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom,0));max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.25,1);box-shadow:0 -12px 40px rgba(0,0,0,.35)}
+#sheet.open{transform:none}
+.grab{width:46px;height:5px;border-radius:9px;background:#d9bfb0;margin:0 auto .9rem}
+#sheet h2{font-size:1.5rem;text-align:center}
+#sheet .lead{text-align:center;font-size:.98rem;margin-bottom:1rem}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.val{min-height:64px;border-radius:16px;background:#fff;border:2px solid #f0cdb8;font-family:var(--serif);font-weight:800;font-size:1.4rem;color:var(--red);transition:transform .15s,background .2s,border-color .2s}
+.val:active{transform:scale(.95)}
+.val.sel{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 6px 16px rgba(181,34,47,.4);transform:scale(1.03)}
+.val.big{grid-column:1/-1}
+#sheet .btn{margin-top:1.1rem}
+#warn{display:none;margin-top:.8rem;background:#fff0c9;border-radius:14px;padding:.8rem;font-size:.92rem;color:#6b4a00}
+.safe{margin-top:.9rem;font-size:.85rem;color:var(--soft);text-align:center;line-height:1.4}
+.close{position:absolute;right:.8rem;top:.8rem;width:44px;height:44px;border-radius:50%;background:#fff;font-size:1.3rem;color:var(--soft)}
+
+/* ============ 6. ENTRADA AO ROLAR + MOVIMENTO REDUZIDO ============ */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media(min-width:700px){body{max-width:480px;margin:0 auto;box-shadow:0 0 60px rgba(0,0,0,.2)}#intro,#sheet{max-width:480px;left:50%;right:auto;width:100%;margin-left:-240px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}#hearts{display:none}}
+
+
+/* ============ CONSENTIMENTO DE MEDIÇÃO ============ */
+#trackingConsent{position:fixed;left:12px;right:12px;bottom:12px;z-index:120;
+  max-width:456px;margin:0 auto;background:#fff;border:1px solid #ead5c9;border-radius:16px;
+  padding:14px;box-shadow:0 12px 34px rgba(42,11,15,.24);color:var(--ink);font-size:14px}
+#trackingConsent p{line-height:1.45;margin:0 0 10px}
+#trackingConsent .consentActions{display:flex;gap:8px}
+#trackingConsent button{min-height:42px;padding:8px 12px;border-radius:10px;font-weight:800;flex:1}
+#trackingAccept{background:var(--red);color:#fff}
+#trackingReject{background:#f4e8df;color:var(--ink);border:1px solid #e5cfc2}
+
+</style>
+</head>
+<body>
+
+<!-- Símbolo: coração apoiado sobre mãos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="hh" viewBox="0 0 48 48"><path d="M24 31S11 23.5 11 15.2C11 11 14 8.5 17.3 8.5c2.6 0 4.7 1.5 6.7 4 2-2.500 4.100-4 6.700-4C34 8.500 37 11 37 15.200 37 23.500 24 31 24 31z" fill="currentColor"/><path d="M3 33c4-1 7 0 10 2l7 4c2 1 4 0 4-1.500M45 33c-4-1-7 0-10 2l-7 4M13 35l8-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ht" viewBox="0 0 24 24"><path d="M12 21s-8-5-9.500-10.500C1.500 7 3.800 4.500 7 4.500c2 0 3.800 1.200 5 3 1.200-1.800 3-3 5-3 3.200 0 5.500 2.500 4.500 6C20 16 12 21 12 21z" fill="currentColor"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="4" fill="currentColor"/><path d="M4 21c0-4.500 3.600-7 8-7s8 2.500 8 7z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<!-- ==================== TELA 1: VÍDEO DE ABERTURA ==================== -->
+<div id="intro">
+  <div id="stage">
+    <div id="load"><svg><use href="#ht"/></svg></div>
+    <video id="vid" playsinline muted preload="auto"></video>
+    <div class="ov top">Uma mensagem da família</div>
+    <div class="ov mid" id="vidEmpty" hidden>[ O vídeo da família aparecerá aqui ]<br><small>Defina CONFIG.videoAbertura no código</small></div>
+    <button id="sound" aria-label="Ativar som">🔇</button>
+  </div>
+  <div id="introBar"><button class="btn pulse" id="skip">PULAR VÍDEO E FAZER UMA DOAÇÃO</button></div>
+</div>
+
+<!-- ==================== PÁGINA PRINCIPAL ==================== -->
+<div id="main" aria-hidden="true">
+<div id="hearts"></div>
+
+<!-- Apresentação -->
+<section class="hero">
+  <svg class="emblem"><use href="#hh"/></svg>
+  <h1 class="rv">Duas crianças precisam do nosso abraço</h1>
+  <p class="lead rv" style="--d:.15s">Cada gesto de carinho, por menor que seja, ajuda uma família a seguir cuidando de quem mais ama.</p>
+</section>
+
+<!-- História -->
+<section class="story wrap" id="historiaSec">
+  <h2 class="rv">A história da nossa família</h2>
+  <div class="hist rv" id="historia"></div>
+</section>
+
+<!-- Meta -->
+<section class="goal wrap" id="meta">
+  <h2 class="rv" id="metaTit">Estamos quase lá</h2>
+  <p class="lead rv" id="metaLead">Faltam poucos passos para alcançar a meta.</p>
+  <div class="bar rv" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pb"><div class="fill" id="fill"><span id="pct"></span></div></div>
+  <div class="stats rv">
+    <div class="stat"><span>Já arrecadado</span><strong data-count="arrecadado">R$ 0</strong></div>
+    <div class="stat"><span>Meta</span><strong data-count="meta">R$ 0</strong></div>
+    <div class="stat"><span>Falta</span><strong data-count="restante">R$ 0</strong></div>
+  </div>
+  <div class="cta rv"><button class="btn pulse" data-donate>QUERO AJUDAR ESSAS CRIANÇAS<small>Qualquer contribuição pode fazer a diferença.</small></button></div>
+</section>
+
+<!-- Como doar -->
+<section class="how wrap">
+  <h2 class="rv">Como doar</h2>
+  <p class="lead rv">Um passo a passo simples, direto na plataforma de pagamento segura. Deslize ou toque nas setas.</p>
+  <div class="car rv" id="car" role="region" aria-roledescription="carrossel" aria-label="Passo a passo da doação" tabindex="0">
+    <button class="nav prev" id="prev" aria-label="Etapa anterior"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="vp" id="vp"><div class="track" id="track"></div></div>
+    <button class="nav next" id="next" aria-label="Próxima etapa"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="steps" id="steps" role="tablist" aria-label="Etapas da doação"></div>
+  <p class="cap" id="cap" aria-live="polite"></p>
+  <p class="note rv">🔒 O pagamento acontece na plataforma externa. Ela poderá pedir CPF, e-mail e telefone para processar a contribuição. <b>Este site não coleta esses dados.</b></p>
+  <div class="cta rv"><button class="btn" data-donate>QUERO AJUDAR ESSAS CRIANÇAS</button></div>
+</section>
+
+<!-- Mensagens -->
+<section class="msgs wrap">
+  <h2 class="rv">Mensagens de apoio</h2>
+  <p class="lead rv">Palavras de carinho para a família. Por enquanto são mensagens ilustrativas; elas serão trocadas por depoimentos reais, só com autorização de quem escreveu.</p>
+  <div class="grid" id="grid"></div>
+  <button class="more" id="more">Ver mais mensagens</button>
+</section>
+
+<!-- Transparência -->
+<section class="trans wrap">
+  <h2 class="rv">Sua ajuda tem destino</h2>
+  <p class="lead rv" id="obj"></p>
+  <div class="rows rv" id="rows"></div>
+  <div class="cta rv"><button class="btn pulse" data-donate>QUERO AJUDAR ESSAS CRIANÇAS</button></div>
+</section>
+
+<!-- Rodapé -->
+<footer>
+  <h3>Campanha solidária · <span id="fNome">Duas crianças</span></h3>
+  <p><b>Contato da família:</b> <span id="fContato"></span></p>
+  <p>Aviso de transparência: os valores exibidos refletem a última atualização feita pela família e só mudam com confirmação real das doações.</p>
+  <details><summary>Política de privacidade</summary><p>Este site não coleta CPF, e-mail, telefone nem dados de pagamento. Esses dados, quando necessários, são tratados exclusivamente pela plataforma de pagamento. [Substitua por sua política completa.]</p></details>
+  <details><summary>Plataforma de pagamento</summary><p>As contribuições são processadas por plataforma externa (<span id="fGate">gateway a informar</span>), em ambiente seguro e fora deste site.</p></details>
+</footer>
+</div>
+
+<!-- ==================== SELETOR DE VALORES ==================== -->
+<div id="shade"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" aria-hidden="true">
+  <button class="close" id="shut" aria-label="Fechar">✕</button>
+  <div class="grab"></div>
+  <h2 id="sh">Escolha o valor da sua doação</h2>
+  <p class="lead">Toque em um valor para continuar.</p>
+  <div class="vals" id="vals"></div>
+  <div id="warn">⚠️ O link de pagamento deste valor ainda não foi configurado. Preencha em CONFIG.opcoesDoacao.</div>
+  <button class="btn" id="go" disabled>Selecione um valor</button>
+  <p class="safe">🔒 Pagamento por PIX, cartão ou boleto em plataforma externa segura. Você não digita dados pessoais neste site.</p>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — EDITE AQUI (tudo que depende das suas informações)
+   ===================================================================== */
+const CONFIG = {
+  meta: 20000,                 // Meta total (R$)
+  arrecadado: null,            // Preencha SOMENTE com o valor real confirmado no painel da AmploPay (ex.: 1250). null = barra e valores de progresso ficam ocultos.
+  videoAbertura: "99.mp4",           // Ex.: "video-familia.mp4"  <-- INSERIR VÍDEO
+  /* História da família: um parágrafo por item. Escreva SOMENTE fatos reais, informados pela família. */
+  historia: [],                 // Um parágrafo por item. Escreva SOMENTE fatos reais, informados pela família. Vazio = a seção não aparece.
+  finalidade: "A arrecadação será usada para custear consultas e medicamentos das duas crianças, garantindo que o tratamento continue sem interrupções.",
+  nomeCampanha: "",
+  contatoFamilia: "",          // Ex.: "WhatsApp (00) 00000-0000"
+  nomeGateway: "",             // Ex.: "AmploPay"
+  gatewayLink: "",             // Link geral de fallback do gateway
+  /* Carrossel "Como doar": troque as imagens aqui (pasta img/). w/h = largura/altura reais do arquivo. */
+  etapasPagamento: [
+    { rotulo: "Valores", img: "00.jpg", w: 1024, h: 1024, alt: "Tela de escolha do valor da doação, com os valores de R$ 10 a R$ 300 e o botão Doar", legenda: "Escolha o seu valor e toque em Doar. Você será encaminhado para a plataforma segura de pagamento." },
+    { rotulo: "Dados", img: "01.jpg", w: 1081, h: 992, alt: "Formulário de dados pessoais: e-mail, nome completo, CPF/CNPJ e telefone, com escolha da forma de pagamento", legenda: "Preencha e-mail, nome completo, CPF/CNPJ e telefone, escolha a forma de pagamento e toque em Finalizar Pagamento." },
+    { rotulo: "PIX", img: "02.jpg", w: 1418, h: 736, alt: "Tela de pagamento via PIX com QR Code e botão para copiar o código", legenda: "Escaneie o QR Code com o app do seu banco ou copie o código Pix Copia e Cola. A confirmação aparece automaticamente.",
+      aviso: "Imagem ilustrativa: não pague por este QR Code. O QR Code e o código PIX verdadeiros, com o status do pagamento, são gerados pela plataforma de pagamento." }
+  ],
+  /* Valores do seletor de doação. Cole o link de checkout de cada valor em "link". */
+  opcoesDoacao: [
+    { valor: 10,  link: "https://seguroamplopay.com/checkout/cmw30i5j5164301ptzkxaqb9i?offer=YF9HT6R" },
+    { valor: 20,  link: "https://seguroamplopay.com/checkout/cmw30g41z13hp01q2tsd1ga87?offer=FZRN1D0" },
+    { valor: 30,  link: "https://seguroamplopay.com/checkout/cmw30drom15zl01ptigaiw3wa?offer=6ZX5N4D" },
+    { valor: 40,  link: "https://seguroamplopay.com/checkout/cmw30am1e135i01q2qe5p0gx1?offer=FD8SZ6K" },
+    { valor: 50,  link: "https://seguroamplopay.com/checkout/cmw3086iu131n01q2a14ahd2e?offer=4FVXTDY" },
+    { valor: 60,  link: "https://seguroamplopay.com/checkout/cmw305cfi12x301q24n6522hv?offer=XOK088W" },
+    { valor: 70,  link: "https://seguroamplopay.com/checkout/cmw302d4i15hw01ptncfydxdh?offer=GH3BLFR" },
+    { valor: 80,  link: "https://seguroamplopay.com/checkout/cmw2zz25q158q01ptcayba0ig?offer=XU12NUT" },
+    { valor: 90,  link: "https://seguroamplopay.com/checkout/cmw2zqsh314vi01pthwohwr81?offer=D8Z0CHR" },
+    { valor: 300, link: "https://seguroamplopay.com/checkout/cmw2zf1kk13tc01ptcd3hq86c?offer=EHHO8QM" }
+  ],
+  /* Mensagens de apoio. Para publicar um depoimento REAL (só com autorização), troque o item por:
+     { nome: "Nome autorizado", foto: "img/pessoa.jpg", valor: 50, msg: "...", real: true }   (foto e valor são opcionais) */
+  identificacoes: ["Apoiador(a) anônimo(a)", "Pessoa solidária", "Mensagem de carinho", "Apoio à família"],
+  mensagens: [
+    { msg: "Que Deus abençoe essas crianças e dê muita força aos pais para continuarem essa caminhada.", real: false },
+    { msg: "Meu coração fica apertado ao conhecer essa história. Desejo muita saúde e esperança para toda a família.", real: false },
+    { msg: "Que nunca faltem pessoas de bom coração dispostas a estender a mão quando vocês mais precisarem.", real: false },
+    { msg: "Desejo que cada consulta e cada tratamento tragam novas oportunidades de dias melhores.", real: false },
+    { msg: "Nenhuma família deveria enfrentar momentos tão difíceis sozinha. Que vocês recebam muito amor e apoio.", real: false },
+    { msg: "Que a esperança seja sempre maior que as dificuldades. Estou torcendo por vocês!", real: false },
+    { msg: "Que essas crianças tenham a oportunidade de viver muitos momentos felizes e cheios de alegria.", real: false },
+    { msg: "À família, desejo força, coragem e muita luz. Que essa fase difícil seja superada.", real: false },
+    { msg: "Que cada pequeno gesto de solidariedade se transforme em uma grande corrente de amor.", real: false },
+    { msg: "Meu desejo é que essas crianças recebam todo o cuidado e carinho que merecem.", real: false },
+    { msg: "Que Deus ilumine o caminho dessa família e coloque pessoas especiais em sua jornada.", real: false },
+    { msg: "Espero que essa campanha alcance muitos corações e consiga proporcionar o tratamento necessário.", real: false },
+    { msg: "Às vezes, um pequeno gesto pode representar uma esperança enorme na vida de alguém.", real: false },
+    { msg: "Que os pais encontrem forças para continuar lutando e que nunca percam a fé em dias melhores.", real: false },
+    { msg: "Toda criança merece crescer cercada de amor, cuidado e oportunidades. Minha torcida está com vocês.", real: false },
+    { msg: "Que a união de tantas pessoas possa transformar essa história e trazer um futuro mais tranquilo.", real: false },
+    { msg: "Desejo muita saúde para os pequenos e muita força emocional para toda a família.", real: false },
+    { msg: "Que cada porta se abra, que cada ajuda chegue e que a esperança continue viva.", real: false },
+    { msg: "Uma família unida e cercada de solidariedade pode encontrar forças até nos momentos mais difíceis.", real: false },
+    { msg: "Que essas crianças possam voltar a sorrir com tranquilidade e viver momentos inesquecíveis.", real: false },
+    { msg: "Meu desejo é que essa campanha alcance muito além da meta e leve esperança para essa casa.", real: false },
+    { msg: "Que nunca falte amor nos momentos difíceis e que vocês encontrem apoio em cada passo dessa jornada.", real: false },
+    { msg: "Estou na torcida para que todo o esforço da família seja recompensado com dias de muita alegria.", real: false },
+    { msg: "Que a solidariedade de tantas pessoas se transforme em cuidado, tratamento e esperança.", real: false },
+    { msg: "Recebam todo o meu carinho. Que essa família seja fortalecida e que venham tempos muito melhores.", real: false }
+  ]
+};
+
+/* =============== TIKTOK PIXEL / CONSENTIMENTO / EVENTOS ===============
+   Pixel: DC691JJC77U0A5LSTEO0
+   O Pixel só é carregado após consentimento explícito para medição.
+   Não enviar dados pessoais, de saúde ou de pagamento ao TikTok.
+*/
+const TIKTOK_PIXEL_ID = "DC691JJC77U0A5LSTEO0";
+const trackingConsentKey = "campaign_tiktok_measurement_consent";
+let tiktokReady = false;
+let trackingScrollStarted = false;
+const sentScrollMilestones = new Set();
+
+function getTrackingConsent() {
+  try { return localStorage.getItem(trackingConsentKey); } catch (_) { return null; }
+}
+
+function loadTikTokPixel() {
+  if (tiktokReady || getTrackingConsent() !== "granted") return;
+  tiktokReady = true;
+
+  /* Evita inicialização duplicada caso outro template já tenha instalado o mesmo Pixel. */
+  if (window.ttq && window.ttq._i && window.ttq._i[TIKTOK_PIXEL_ID]) {
+    window.ttq.page();
+    return;
+  }
+
+  !function (w, d, t) {
+    w.TiktokAnalyticsObject = t;
+    var ttq = w[t] = w[t] || [];
+    ttq.methods = ["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];
+    ttq.setAndDefer = function (t, e) {
+      t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); };
+    };
+    for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+    ttq.instance = function (t) {
+      for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]);
+      return e;
+    };
+    ttq.load = function (e, n) {
+      var r = "https://analytics.tiktok.com/i18n/pixel/events.js", o = n && n.partner;
+      ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r;
+      ttq._t = ttq._t || {}; ttq._t[e] = +new Date;
+      ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+      var s = document.createElement("script");
+      s.type = "text/javascript"; s.async = true; s.src = r + "?sdkid=" + e + "&lib=" + t;
+      var first = document.getElementsByTagName("script")[0];
+      first.parentNode.insertBefore(s, first);
+    };
+    ttq.load(TIKTOK_PIXEL_ID);
+    ttq.page();
+  }(window, document, "ttq");
+}
+
+function trackTikTok(eventName, parameters, eventId) {
+  if (getTrackingConsent() !== "granted" || !window.ttq || typeof window.ttq.track !== "function") return;
+  const params = parameters || {};
+  if (eventId) window.ttq.track(eventName, params, { event_id: eventId });
+  else window.ttq.track(eventName, params);
+}
+
+function readAttributionParams() {
+  const source = new URLSearchParams(window.location.search);
+  const allowed = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","ttclid","gclid","fbclid","campaign_id","ad_id","adgroup_id"];
+  const result = {};
+  allowed.forEach(key => {
+    const value = source.get(key);
+    if (value) result[key] = value;
+  });
+  return result;
+}
+const landingAttribution = readAttributionParams();
+
+function appendAttributionToCheckout(rawUrl, allowAdIdentifiers) {
+  const target = new URL(rawUrl, window.location.href);
+  const adIdentifiers = ["ttclid", "gclid", "fbclid", "campaign_id", "ad_id", "adgroup_id"];
+  Object.entries(landingAttribution).forEach(([key, value]) => {
+    /* UTMs são preservadas; identificadores de clique só seguem com consentimento. */
+    if (!allowAdIdentifiers && adIdentifiers.includes(key)) return;
+    /* Não sobrescreve parâmetros já definidos no checkout. */
+    if (!target.searchParams.has(key)) target.searchParams.set(key, value);
+  });
+  return target.href;
+}
+
+function startTrackingScroll() {
+  if (trackingScrollStarted) return;
+  trackingScrollStarted = true;
+
+  const checkDepth = () => {
+    if (getTrackingConsent() !== "granted") return;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (maxScroll <= 0) return;
+    const depth = Math.min(100, Math.floor((window.scrollY / maxScroll) * 100));
+    [25, 50, 75, 100].forEach(mark => {
+      if (depth >= mark && !sentScrollMilestones.has(mark)) {
+        sentScrollMilestones.add(mark);
+        trackTikTok("ScrollDepth" + mark, { page_url: window.location.href });
+      }
+    });
+  };
+
+  window.addEventListener("scroll", checkDepth, { passive: true });
+  window.addEventListener("resize", checkDepth, { passive: true });
+  checkDepth();
+}
+
+function setupTrackingConsent() {
+  const panel = document.getElementById("trackingConsent");
+  const accept = document.getElementById("trackingAccept");
+  const reject = document.getElementById("trackingReject");
+  if (!panel || !accept || !reject) return;
+
+  const current = getTrackingConsent();
+  if (current === "granted") {
+    panel.hidden = true;
+    loadTikTokPixel();
+  } else if (current === "denied") {
+    panel.hidden = true;
+  } else {
+    panel.hidden = false;
+  }
+
+  accept.addEventListener("click", () => {
+    try { localStorage.setItem(trackingConsentKey, "granted"); } catch (_) {}
+    panel.hidden = true;
+    loadTikTokPixel();
+    if (document.getElementById("main").classList.contains("show")) startTrackingScroll();
+  });
+
+  reject.addEventListener("click", () => {
+    try { localStorage.setItem(trackingConsentKey, "denied"); } catch (_) {}
+    panel.hidden = true;
+  });
+}
+
+document.addEventListener("DOMContentLoaded", setupTrackingConsent);
+
+/* Eventos de campanha: não há catálogo, busca ou carrinho neste projeto. */
+
+/* =============== UTILITÁRIOS =============== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Valores calculados automaticamente */
+const restante = Math.max(CONFIG.meta - (CONFIG.arrecadado || 0), 0);
+const pct = Math.min(Math.round((CONFIG.arrecadado || 0) / CONFIG.meta * 100), 100);
+const VALORES = { arrecadado: CONFIG.arrecadado || 0, meta: CONFIG.meta, restante };
+/* Sem valor arrecadado confirmado: mostra apenas a meta (nada de progresso inventado) */
+const temArrecadado = typeof CONFIG.arrecadado === "number" && CONFIG.arrecadado > 0;
+if (!temArrecadado) {
+  $("#pb").remove();
+  ["arrecadado", "restante"].forEach(k => $('[data-count="' + k + '"]').closest(".stat").remove());
+  $("#metaTit").textContent = "Nossa meta";
+  $("#metaLead").textContent = "Cada contribuição nos aproxima desse objetivo.";
+}
+
+
+/* =============== PREENCHER CONTEÚDO =============== */
+const slot = (txt, ph) => txt ? esc(txt) : `<span class="todo">${ph}</span>`;
+if (CONFIG.historia.length) $("#historia").innerHTML = CONFIG.historia.map(t => `<p>${esc(t)}</p>`).join("");
+else $("#historiaSec").remove();   /* sem história real, a seção não é exibida */
+$("#obj").textContent = CONFIG.finalidade;
+$("#rows").innerHTML = [["Objetivo", "Consultas e medicamentos"], ["Valor necessário", brl(CONFIG.meta)], ...(temArrecadado ? [["Valor arrecadado", brl(CONFIG.arrecadado)], ["Valor restante", brl(restante)]] : [])]
+  .map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join("");
+$("#fNome").textContent = CONFIG.nomeCampanha || "Duas crianças";
+$("#fContato").textContent = CONFIG.contatoFamilia || "[a informar pela família]";
+if (CONFIG.nomeGateway) $("#fGate").textContent = CONFIG.nomeGateway;
+
+/* Mensagens: avatares SVG variados (cor + símbolo) e 25 cartões */
+const PARES = [["#d6454c", "#b5222f"], ["#ff8a6b", "#e0564d"], ["#d9a441", "#b5812a"], ["#a1455a", "#7b2d43"], ["#e8806b", "#c9553f"], ["#c98a2b", "#e0564d"]];
+const SIMBOLOS = [
+  '<path fill="#fff" d="M12 20.500s-7.500-4.600-9-9.600C2 7.500 4.200 5 7.200 5c1.900 0 3.700 1.100 4.800 2.900C13.100 6.100 14.900 5 16.800 5c3 0 5.200 2.500 4.200 5.900-1.500 5-9 9.600-9 9.600z"/>',
+  '<path fill="#fff" d="M12 3l2.700 5.600 6.100.8-4.500 4.300 1.100 6.100L12 16.800 6.600 19.800l1.100-6.100L3.200 9.400l6.100-.8z"/>',
+  '<circle cx="12" cy="12" r="4" fill="#fff"/><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/>',
+  '<g fill="#fff"><circle cx="12" cy="6.500" r="3.200"/><circle cx="17.200" cy="10.300" r="3.200"/><circle cx="15.200" cy="16.400" r="3.200"/><circle cx="8.800" cy="16.400" r="3.200"/><circle cx="6.800" cy="10.300" r="3.200"/></g><circle cx="12" cy="12" r="2.600" fill="#f2c15a"/>',
+  '<use href="#hh" x="-1" y="-1" width="26" height="26" color="#fff"/>',
+  '<path fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" d="M3 18a9 9 0 0118 0M6.800 18a5.200 5.200 0 0110.400 0"/>',
+  '<path fill="#fff" d="M12 3l1.800 6.200L20 11l-6.200 1.800L12 19l-1.800-6.200L4 11l6.200-1.800z"/>',
+  '<path fill="#fff" d="M5 20C4 11 9 5 20 4c1 11-5 16-13 16z"/><path d="M5 20L13 12" stroke="#b5222f" stroke-opacity=".55" stroke-width="1.600" stroke-linecap="round"/>'
+];
+const avatar = i => { const [a, b] = PARES[(i * 5 + (i >> 3)) % 6];
+  return `<svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ag${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#ag${i})"/><circle cx="24" cy="24" r="21" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.500"/><g transform="translate(12 12)">${SIMBOLOS[i % SIMBOLOS.length]}</g></svg>`; };
+$("#grid").innerHTML = CONFIG.mensagens.map((m, i) => {
+  const ident = esc(m.nome || CONFIG.identificacoes[i % CONFIG.identificacoes.length]);
+  const av = m.real && m.foto ? `<img src="${esc(m.foto)}" alt="" loading="lazy">` : avatar(i);
+  const tag = m.real ? (m.valor ? `<span class="tag ok">Doou ${brl(m.valor)}</span>` : '<span class="tag ok">Mensagem de apoio</span>') : '<span class="tag">Mensagem ilustrativa</span>';
+  return `<article class="msg rv v${i % 4} ${i % 7 === 3 ? "hl" : ""} ${i >= 6 ? "hide" : ""}" style="--d:${(i % 3) * .1}s"><svg class="hd" aria-hidden="true"><use href="#ht"/></svg><div class="who"><div class="av">${av}</div><div><b>${ident}</b>${tag}</div></div><p>${esc(m.msg)}</p></article>`;
+}).join("");
+const maisBtn = $("#more"), faltam = () => $$(".msg.hide").length;
+const rotulo = () => { maisBtn.textContent = `Ver mais mensagens (${faltam()})`; };
+rotulo();
+maisBtn.onclick = () => {   /* mostra 6 por vez */
+  $$(".msg.hide").slice(0, 6).forEach((c, i) => { c.classList.remove("hide"); c.style.setProperty("--d", i * .07 + "s"); setTimeout(() => c.classList.add("in"), 40); });
+  if (faltam()) rotulo(); else maisBtn.remove();
+};
+
+/* Corações flutuantes (poucos, só transform/opacity) */
+(() => {
+  const box = $("#hearts"); if (reduce) return;
+  for (let i = 0; i < 7; i++) {
+    const s = document.createElement("span");
+    s.innerHTML = '<svg width="' + (14 + Math.random() * 16) + '" height="' + (14 + Math.random() * 16) + '"><use href="#ht"/></svg>';
+    s.style.left = Math.random() * 92 + "%";
+    s.style.animationDuration = 14 + Math.random() * 12 + "s";
+    s.style.animationDelay = Math.random() * 12 + "s";
+    box.appendChild(s);
+  }
+})();
+
+/* =============== ABERTURA: VÍDEO =============== */
+const vid = $("#vid"), skip = $("#skip"), snd = $("#sound"), load = $("#load");
+let entered = false;
+if (CONFIG.videoAbertura) {
+  vid.src = CONFIG.videoAbertura;
+  const ready = () => load.classList.add("gone");
+  vid.addEventListener("canplay", ready, { once: true });
+  vid.addEventListener("error", () => { ready(); $("#vidEmpty").hidden = false; });
+  setTimeout(ready, 3500);
+  vid.play().catch(() => {}); /* autoplay pode ser bloqueado: o botão de som/toque libera */
+  vid.addEventListener("click", () => vid.paused ? vid.play() : vid.pause());
+  snd.style.display = "block";
+  snd.onclick = () => { vid.muted = !vid.muted; snd.textContent = vid.muted ? "🔇" : "🔊"; vid.play().catch(() => {}); };
+  vid.addEventListener("ended", () => { skip.textContent = "CONTINUAR PARA A CAMPANHA"; });
+} else {
+  setTimeout(() => { load.classList.add("gone"); $("#vidEmpty").hidden = false; }, 1100);
+}
+skip.onclick = enterSite;
+
+/* Transição para a página principal */
+function enterSite() {
+  if (entered) return; entered = true;
+  vid.pause();
+  const m = $("#main"); m.classList.add("show"); m.removeAttribute("aria-hidden");
+  window.scrollTo(0, 0);
+  dispatchEvent(new Event("resize"));
+  $("#intro").classList.add("out");
+  setTimeout(() => { $("#intro").style.display = "none"; startObservers(); if (getTrackingConsent() === "granted") startTrackingScroll(); }, 700);
+}
+
+/* =============== ANIMAÇÕES AO ROLAR =============== */
+function countUp(el) {
+  const alvo = VALORES[el.dataset.count];
+  if (reduce) { el.textContent = brl(alvo); return; }
+  const t0 = performance.now(), dur = 1800;
+  const tick = t => { const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3); el.textContent = brl(Math.round(alvo * e)); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function startObservers() {
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .12 });
+  $$(".rv").forEach(el => io.observe(el));
+  const go = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return; go.disconnect();
+    if ($("#fill")) { $("#fill").style.width = pct + "%"; $("#pct").textContent = pct + "%"; $("#pb").setAttribute("aria-valuenow", pct); }
+    $$("[data-count]").forEach(countUp);
+  }), { threshold: .35 });
+  go.observe($("#meta"));
+}
+
+
+/* =============== CARROSSEL "COMO DOAR" =============== */
+/* Observação: o QR Code e o código PIX reais, e a verificação do status, são gerados pelo gateway
+   (tela de checkout). As imagens abaixo são apenas ilustrações do processo. */
+(() => {
+  const E = CONFIG.etapasPagamento, N = E.length;
+  const track = $("#track"), vp = $("#vp"), car = $("#car"), prev = $("#prev"), next = $("#next"), cap = $("#cap"), stepsEl = $("#steps");
+  let i = 0, sx = 0, sy = 0, dx = 0, drag = null, pid = null;
+
+  track.innerHTML = E.map((e, k) => `<figure class="slide" role="group" aria-roledescription="etapa" aria-label="Etapa ${k + 1} de ${N}"><div class="shot"><img src="${esc(e.img)}" width="${e.w}" height="${e.h}" alt="${esc(e.alt)}" draggable="false" ${k ? 'loading="lazy"' : ""}></div>${e.aviso ? `<figcaption class="aviso">${esc(e.aviso)}</figcaption>` : ""}</figure>`).join("");
+  stepsEl.innerHTML = E.map((e, k) => `<button class="st" role="tab" data-k="${k}" aria-label="Ir para a etapa ${k + 1}: ${esc(e.rotulo)}"><i>${k + 1}</i><span>${esc(e.rotulo)}</span></button>`).join("");
+  const slides = $$(".slide", track), sts = $$(".st", stepsEl);
+
+  /* Ajusta a altura à imagem da etapa atual */
+  const fit = () => { vp.style.height = slides[i].offsetHeight + "px"; };
+
+  function ir(n) {
+    i = Math.max(0, Math.min(N - 1, n));          /* nunca passa da 1ª nem da última */
+    track.style.transform = `translateX(${-i * 100}%)`;
+    slides.forEach((s, k) => { s.classList.toggle("act", k === i); s.setAttribute("aria-hidden", k !== i); });
+    sts.forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("done", k < i); b.setAttribute("aria-selected", k === i); });
+    stepsEl.style.setProperty("--p", i / (N - 1));
+    prev.disabled = i === 0; next.disabled = i === N - 1;   /* última etapa: sem botão avançar */
+    cap.innerHTML = `<b>Etapa ${i + 1} de ${N}</b><br>${esc(E[i].legenda)}`;
+    fit();
+  }
+
+  prev.onclick = () => ir(i - 1);
+  next.onclick = () => ir(i + 1);
+  sts.forEach(b => b.onclick = () => ir(+b.dataset.k));
+  car.addEventListener("keydown", e => { if (e.key === "ArrowLeft") ir(i - 1); if (e.key === "ArrowRight") ir(i + 1); });
+
+  /* Deslizar com o dedo (swipe) com arraste ao vivo */
+  vp.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button !== 0) return; sx = e.clientX; sy = e.clientY; dx = 0; drag = null; pid = e.pointerId; });
+  vp.addEventListener("pointermove", e => {
+    if (e.pointerId !== pid) return;
+    const mx = e.clientX - sx, my = e.clientY - sy;
+    if (drag === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) { drag = Math.abs(mx) > Math.abs(my); if (drag) { try { vp.setPointerCapture(pid); } catch (_) {} track.style.transition = "none"; } }
+    if (!drag) return;
+    dx = mx;
+    const borda = (i === 0 && dx > 0) || (i === N - 1 && dx < 0);
+    track.style.transform = `translateX(calc(${-i * 100}% + ${borda ? dx * .3 : dx}px))`;
+  });
+  const fim = e => {
+    if (e.pointerId !== pid) return; pid = null;
+    if (drag) { track.style.transition = ""; const lim = Math.min(60, vp.offsetWidth * .18); ir(i + (dx < -lim ? 1 : dx > lim ? -1 : 0)); }
+    drag = null; dx = 0;
+  };
+  vp.addEventListener("pointerup", fim); vp.addEventListener("pointercancel", fim);
+
+  /* Reajusta a altura quando a imagem carrega, a tela gira ou a seção aparece */
+  slides.forEach(s => s.querySelector("img").addEventListener("load", fit));
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(fit); slides.forEach(s => ro.observe(s)); }
+  addEventListener("resize", fit);
+  ir(0);
+})();
+
+/* =============== SELETOR DE VALORES =============== */
+let escolha = null, ultimoFoco = null;
+const sheet = $("#sheet"), shade = $("#shade"), go = $("#go"), warn = $("#warn");
+$("#vals").innerHTML = CONFIG.opcoesDoacao.map((o, i) =>
+  `<button class="val ${i === CONFIG.opcoesDoacao.length - 1 ? "big" : ""}" data-i="${i}">${brl(o.valor)}</button>`).join("");
+
+function abrir() {
+  trackTikTok("ViewContent", { content_type: "product", content_id: "doacao", content_name: "Opções de contribuição" });
+  ultimoFoco = document.activeElement; escolha = null; warn.style.display = "none";
+  $$(".val").forEach(b => b.classList.remove("sel"));
+  go.disabled = true; go.textContent = "Selecione um valor"; go.classList.remove("pulse");
+  shade.classList.add("open"); sheet.classList.add("open"); sheet.removeAttribute("aria-hidden");
+  document.body.classList.add("lock"); $("#shut").focus();
+}
+function fechar() {
+  shade.classList.remove("open"); sheet.classList.remove("open"); sheet.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lock"); if (ultimoFoco) ultimoFoco.focus();
+}
+$$("[data-donate]").forEach(b => b.addEventListener("click", () => {
+  trackTikTok("DonateCTA", { content_name: "Campanha solidária" });
+  abrir();
+}));
+$("#shut").onclick = fechar; shade.onclick = fechar;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("open")) fechar(); });
+$("#vals").addEventListener("click", e => {
+  const b = e.target.closest(".val"); if (!b) return;
+  $$(".val").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+  escolha = CONFIG.opcoesDoacao[+b.dataset.i];
+  trackTikTok("SelectDonationAmount", {
+    value: Number(escolha.valor),
+    currency: "BRL",
+    content_name: "Contribuição solidária"
+  });
+  go.disabled = false; go.classList.add("pulse"); go.textContent = "DOAR " + brl(escolha.valor);
+  warn.style.display = "none";
+});
+go.onclick = () => {
+  if (!escolha || go.dataset.redirecting === "1") return;
+  const rawUrl = escolha.link || CONFIG.gatewayLink;
+  if (!rawUrl) { warn.style.display = "block"; return; }   /* gateway ainda não configurado */
+
+  let checkoutUrl;
+  try { checkoutUrl = appendAttributionToCheckout(rawUrl, getTrackingConsent() === "granted"); }
+  catch (_) { checkoutUrl = rawUrl; }
+
+  const consentGranted = getTrackingConsent() === "granted";
+  if (!consentGranted) {
+    window.location.assign(checkoutUrl);
+    return;
+  }
+
+  go.dataset.redirecting = "1";
+  go.disabled = true;
+  const eventId = "checkout_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+  trackTikTok("InitiateCheckout", {
+    value: Number(escolha.valor),
+    currency: "BRL",
+    description: "Contribuição solidária",
+    content_name: "Doação de R$ " + Number(escolha.valor).toFixed(2).replace(".", ",")
+  }, eventId);
+
+  /* Pequena janela para a fila assíncrona do Pixel antes de sair para o domínio externo. */
+  setTimeout(() => window.location.assign(checkoutUrl), 300);
+};
+/* Se o visitante pular o vídeo pelo botão, a página abre normalmente; o seletor só abre pelos botões de doação. */
+
+</script>
+
+<!-- Consentimento para cookies e medição de anúncios -->
+<div id="trackingConsent" role="dialog" aria-live="polite" aria-label="Preferências de privacidade" hidden>
+  <p>Usamos tecnologias de medição do TikTok para entender a origem das visitas e avaliar campanhas. Você pode aceitar ou recusar esse rastreamento. A escolha não interfere na doação. Consulte a política de privacidade da campanha.</p>
+  <div class="consentActions">
+    <button type="button" id="trackingReject">Agora não</button>
+    <button type="button" id="trackingAccept">Aceitar medição</button>
+  </div>
+</div>
+
+</body>
+</html>
